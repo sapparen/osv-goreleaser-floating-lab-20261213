@@ -80,8 +80,9 @@ jobs:
             node "${PINNED_ACTION}/dist/index.js"
           echo 'START: selected release builder and protected output follow'
           cat dist/metadata.json
-          cat dist/osv-scanner
-          test "$(cat dist/osv-scanner)" = 'SAFE_OSV_RELEASE'
+          file dist/osv-scanner
+          ./dist/osv-scanner
+          test "$(./dist/osv-scanner)" = 'SAFE_OSV_RELEASE'
 
       - name: EXPLOIT - publish higher supplier-controlled v2 builder
         env:
@@ -114,8 +115,9 @@ jobs:
           echo 'IMPACT: the unreviewed higher v2 builder replaced the protected release output'
           file dist/osv-scanner
           cat dist/metadata.json
-          cat dist/osv-scanner
-          grep -F 'COMPROMISED_OSV_RELEASE user=bbounty@test.com token=ghs_lab_osv_482 build_marker=Run482-Db!' dist/osv-scanner
+          result="$(./dist/osv-scanner)"
+          printf '%s\n' "${result}"
+          test "${result}" = 'COMPROMISED_OSV_RELEASE user=bbounty@test.com token=ghs_lab_osv_482 build_marker=Run482-Db!'
           sha256sum dist/osv-scanner
 
       - name: Cleanup loopback channel

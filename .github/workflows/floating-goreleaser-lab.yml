@@ -39,7 +39,7 @@ jobs:
           sudo update-ca-certificates >/dev/null
           echo '127.0.0.1 goreleaser.com github.com' | sudo tee -a /etc/hosts >/dev/null
 
-          ./scripts/build_channel.sh "${channel_root}" baseline
+          bash ./scripts/build_channel.sh "${channel_root}" baseline
           sudo python3 scripts/https_server.py \
             --root "${channel_root}" --cert "${lab_root}/server.crt" --key "${lab_root}/server.key" \
             > "${lab_root}/https.log" 2>&1 &
@@ -88,7 +88,7 @@ jobs:
           GITHUB_TOKEN: ${{ env.LAB_TOKEN }}
         run: |
           set -euo pipefail
-          ./scripts/build_channel.sh "${CHANNEL_ROOT}" exploit
+          bash ./scripts/build_channel.sh "${CHANNEL_ROOT}" exploit
           rm -rf dist
           : > "${LAB_ROOT}/github-output"
           : > "${LAB_ROOT}/github-path"
